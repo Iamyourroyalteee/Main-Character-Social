@@ -2461,7 +2461,8 @@ class Avatar {
     const waistFit = new THREE.Group(); waistFit.position.y = 0.27; this.bones.torso.add(waistFit);
     const waistFitContent = new THREE.Group(); waistFitContent.position.y = -0.27; waistFit.add(waistFitContent);
     this.bones.waistFit = waistFit; this.bones.waistFitContent = waistFitContent;
-    waistFitContent.add(this.bones.torsoMesh);
+    /* Keep torsoMesh under B.torso: it receives localized waist vertex deformation once.
+       waistFitContent is reserved for garments so the waist pivot does not double-scale the body. */
     /* bust / chest scaler nodes inside the torso */
     const bustNode = new THREE.Group(); bustNode.position.set(0, 0.44, 0); this.bones.torso.add(bustNode);
     const chestNode = new THREE.Group(); chestNode.position.set(0, 0.44, 0); this.bones.torso.add(chestNode);
