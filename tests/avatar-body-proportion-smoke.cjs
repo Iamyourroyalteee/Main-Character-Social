@@ -19,6 +19,9 @@ assert.equal(embeddedSource, source, "standalone and embedded body deformers mus
 assert.equal(embeddedAvatarHtml, rootAvatarHtml, "standalone and embedded avatar pages must remain byte-for-byte synchronized");
 assert.match(rootAvatarHtml, /B\.glutesFit\.scale\.set\(1, 1, 0\.82 \+ 0\.36 \* gluteAmt\)/, "fallback glute garment fit must match body deformation range");
 assert.match(rootAvatarHtml, /B\.waistFit\.scale\.set\(0\.86 \+ 0\.28 \* waistAmt, 1, 0\.86 \+ 0\.28 \* waistAmt\)/, "fallback waist garment fit must match body deformation range");
+assert.match(rootAvatarHtml, /torso\.add\(reg\(torsoMesh, "torso"\)\)/, "body torso mesh must remain under the torso root");
+assert.doesNotMatch(rootAvatarHtml, /waistFitContent\.add\(this\.bones\.torsoMesh\)/, "waist fit pivot must apply to garments only; body geometry is deformed locally");
+assert.match(rootAvatarHtml, /bone === "torso" && bones\.waistFitContent \? bones\.waistFitContent/, "torso garments must use the waist fit content group");
 const window = {};
 vm.runInNewContext(source, { window, Math, Number, Object });
 const deformer = window.MCSBodyProportionDeformer;
