@@ -2,8 +2,17 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const html = fs.readFileSync(path.join(__dirname, "../avatar-3d/index.html"), "utf8");
+const bodySanitizerMatch = html.match(/function sanitizeBodyForBuilder\\(body\\)\\s*\\{[\\s\\S]*?\\n\\}/);
+assert.ok(bodySanitizerMatch, "body sanitizer must be available for saved/imported character validation");
+const bodySanitizer = vm.runInNewContext("(" + bodySanitizerMatch[0] + ")", {
+  SHAPES_FEM:[{id:"slim-f"},{id:"natural-f"}],
+  SHAPES_MASC:[{id:"natural-m"}],
+  SKIN_TONES:["#a","#b","#c","#d","#e"]
+});
+assert.equal(bodySanitizer({height:null}).height, 1, "null height must restore to the neutral default");
 assert.match(html, /name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/, "avatar viewport must preserve safe areas and user zoom");
 assert.doesNotMatch(html, /user-scalable=no|maximum-scale=1/, "avatar UI must not disable user zoom");
 const embeddedAvatarHtml = fs.readFileSync(path.join(__dirname, "../src/avatar-3d/index.html"), "utf8");
