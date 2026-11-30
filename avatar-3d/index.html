@@ -375,7 +375,7 @@
       <label style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--txt-dim)"><input type="checkbox" id="pbrToggle" checked style="accent-color:#d4af37"> Realistic PBR</label>
       <select id="qualitySel" aria-label="Graphics quality">
         <option value="auto">Quality: Auto</option>
-        <option value="ultra">Ultra (8K-quality source)</option>
+        <option value="ultra">Ultra</option>
         <option value="high">High</option>
         <option value="balanced">Balanced</option>
         <option value="eco">Eco</option>
@@ -3305,14 +3305,14 @@ function renderPanel(){
    itself refuses the lounge as a second line of defence. */
 let currentRoom = "main";
 /* ==================== QUALITY TIERS (milestone 2A) ====================
-   "8K-quality source" = assets/textures authored at very high resolution, then
-   streamed down per device. No native-8K promise: this is environment quality
-   engineering with device-adaptive tiers and auto-downgrade on slow frames. */
+   These tiers cap renderer pixel ratio and ambient particle density. They do
+   not imply source texture resolution or texture streaming: the imported
+   production asset catalog is empty, and texture resolution is not controlled here. */
 const TIERS = {
-  ultra:    { label:"Ultra (8K-quality source)", px:2.0, tex:2048, particles:1.0, fpsTarget:60 },
-  high:     { label:"High",    px:1.5, tex:1024, particles:0.5,  fpsTarget:60 },
-  balanced: { label:"Balanced",px:1.0, tex:512,  particles:0.25, fpsTarget:60 },
-  eco:      { label:"Eco",     px:0.75,tex:256,  particles:0.0,  fpsTarget:45 },
+  ultra:    { label:"Ultra",    px:2.0, particles:1.0,  fpsTarget:60 },
+  high:     { label:"High",     px:1.5, particles:0.5,  fpsTarget:60 },
+  balanced: { label:"Balanced", px:1.0, particles:0.25, fpsTarget:60 },
+  eco:      { label:"Eco",      px:0.75,particles:0.0,  fpsTarget:45 },
 };
 const Q = { tier:"balanced", auto:true, frameMs:16, slowFrames:0 };
 function detectTier(){
