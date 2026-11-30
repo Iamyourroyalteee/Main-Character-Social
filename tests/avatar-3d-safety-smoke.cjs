@@ -16,7 +16,7 @@ assert.match(html, /name="viewport" content="width=device-width, initial-scale=1
 assert.doesNotMatch(html, /user-scalable=no|maximum-scale=1/, "avatar UI must not disable user zoom");
 assert.doesNotMatch(html, /8K/i, "quality tiers must not imply an 8K texture source or streaming pipeline");
 assert.match(html, /ultra:\s*\{\s*label:"Ultra",\s*px:2\.0,\s*particles:1\.0/, "Ultra tier must describe its actual render-scale and particle settings");
-assert.doesNotMatch(html, /\\btex:\\s*\\d+/, "unused texture-resolution tier metadata must not imply texture streaming");
+assert.doesNotMatch(html, /\btex:\s*\d+/, "unused texture-resolution tier metadata must not imply texture streaming");
 const embeddedAvatarHtml = fs.readFileSync(path.join(__dirname, "../src/avatar-3d/index.html"), "utf8");
 assert.equal(embeddedAvatarHtml, html, "standalone and embedded avatar pages must stay byte-for-byte synchronized");
 assert.ok(html.includes('<script src="MCSAvatarCatalogAnimationBridge.js"></script>'), "avatar page must load the catalog animation bridge");
