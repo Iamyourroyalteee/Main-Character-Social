@@ -19,6 +19,8 @@ assert.match(html, /ultra:\s*\{\s*label:"Ultra",\s*px:2\.0,\s*particles:1\.0/, "
 assert.doesNotMatch(html, /\btex:\s*\d+/, "unused texture-resolution tier metadata must not imply texture streaming");
 const embeddedAvatarHtml = fs.readFileSync(path.join(__dirname, "../src/avatar-3d/index.html"), "utf8");
 assert.equal(embeddedAvatarHtml, html, "standalone and embedded avatar pages must stay byte-for-byte synchronized");
+assert.doesNotMatch(html, /all looks sync between the two/i, "do not claim legacy 2D and 3D avatar records sync without a shared converter");
+assert.match(html, /2D and 3D saved looks are separate for now/i, "WebGL fallback must describe current separate 2D and 3D saves accurately");
 assert.ok(html.includes('<script src="MCSAvatarCatalogAnimationBridge.js"></script>'), "avatar page must load the catalog animation bridge");
 const bodyDeformer = fs.readFileSync(path.join(__dirname, "../avatar-3d/MCSBodyProportionDeformer.js"), "utf8");
 assert.ok(html.includes('<script src="MCSBodyProportionDeformer.js"></script>'), "avatar page must load the localized body proportion deformer");
