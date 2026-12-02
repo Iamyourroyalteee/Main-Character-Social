@@ -15,6 +15,7 @@ on:
     branches:
       - "feature/fashion-creator-studio"
       - "integration/avatar-p0-hardening-2026-11-18"
+      - "recovery/restore-live-production-source-2026-11-25"
     paths:
       - "fashion-studio/**"
       - "avatar-3d/**"
