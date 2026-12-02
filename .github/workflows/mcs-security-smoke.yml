@@ -15,6 +15,7 @@ on:
       - main
       - 'security/**'
       - 'fix/pbr-default-full-avatar-materials'
+      - "recovery/restore-live-production-source-2026-11-25"
 jobs:
   security-smoke:
     runs-on: ubuntu-latest
