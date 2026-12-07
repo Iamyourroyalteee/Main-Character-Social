@@ -124,10 +124,10 @@
       const beam=new THREE.SpotLight([0xa98bff,0xff8fce,0x82d9f0,0xf5d18b][i],.42,18,Math.PI/7,.5,1);
       beam.position.set(-4.5+i*3,5,2.6);beam.target.position.set(0,.2,.8);music.add(beam);music.add(beam.target);
     }
+    const danceRings = music.children.filter(o=>o.name.indexOf("music-dance-ring-")===0);
     function update(dt,t,reducedMotion){
       if(reducedMotion)return;
-      const rings=music.children.filter(o=>o.name.indexOf("music-dance-ring-")===0);
-      rings.forEach((r,i)=>{r.rotation.z=Math.sin(t*.35+i)*.08;r.scale.setScalar(1+Math.sin(t*1.4+i)*.025);});
+      danceRings.forEach((r,i)=>{r.rotation.z=Math.sin(t*.35+i)*.08;r.scale.setScalar(1+Math.sin(t*1.4+i)*.025);});
     }
     return {groups,update};
   }
