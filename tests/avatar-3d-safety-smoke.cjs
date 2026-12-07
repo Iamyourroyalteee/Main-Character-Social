@@ -17,6 +17,12 @@ assert.ok(html.includes('window.matchMedia("(prefers-reduced-motion: reduce)")')
 assert.ok(html.includes("function playUserEmote(name, fadeDuration)"), "user-triggered emotes must remain explicitly available");
 assert.ok(html.includes('<script src="MCSRoomWorlds.js"></script>'), "the protected Teen World room environment module must load");
 assert.ok(html.includes("const teenRoomWorlds = window.MCSRoomWorlds.create(THREE, scene)"), "Teen World rooms must be instantiated in the shared avatar scene");
+const roomWorldsSource = fs.readFileSync(path.join(__dirname, "../avatar-3d/MCSRoomWorlds.js"), "utf8");
+const embeddedRoomWorldsSource = fs.readFileSync(path.join(__dirname, "../src/avatar-3d/MCSRoomWorlds.js"), "utf8");
+assert.equal(embeddedRoomWorldsSource, roomWorldsSource, "standalone and embedded room-world modules must stay synchronized");
+const roomUpdateBlock = roomWorldsSource.split("function update(dt,t,reducedMotion){")[1]?.split("return {groups,update};")[0] || "";
+assert.ok(roomWorldsSource.includes("const danceRings = music.children.filter"), "dance ring references must be collected once during room construction");
+assert.ok(roomUpdateBlock.includes("danceRings.forEach") && !roomUpdateBlock.includes("music.children.filter"), "room animation updates must reuse cached dance rings rather than scan scene children every frame");
 ["teenHangout","teenStudio","teenRunway","teenGames","teenMusic"].forEach(id=>{
   assert.ok(html.includes('teenRoomWorlds.groups.'+id), "a dedicated environment must exist for "+id);
   assert.ok(html.includes('id === roomId'), "room switching must select the requested environment");
