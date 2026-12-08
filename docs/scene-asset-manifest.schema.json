@@ -236,6 +236,14 @@
               "type": "string"
             }
           }
+        },
+        "ageBand": {
+          "enum": [
+            "all",
+            "teen",
+            "adult"
+          ],
+          "default": "all"
         }
       }
     }
