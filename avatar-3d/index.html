@@ -2754,7 +2754,7 @@ function updateMovement(dt){
   player.anim.setMoving(true);
   const step = Math.min(dist, mover.speed * dt);
   p.x += dx/dist * step; p.z += dz/dist * step;
-  if (currentRoom === "island"){
+  if (currentRoom === "island" || currentRoom === "teenIsland"){
     /* walk on terrain: sample islandHeight, forbid deep water */
     const ty = islandHeight(p.x, p.z);
     if (ty < -0.42){ p.x -= dx/dist * step; p.z -= dz/dist * step; player.anim.setMoving(false); return; }
@@ -3573,7 +3573,7 @@ window.addEventListener("keydown", (e)=>{
   const dir = { w:[0,-1], arrowup:[0,-1], s:[0,1], arrowdown:[0,1], a:[-1,0], arrowleft:[-1,0], d:[1,0], arrowright:[1,0] }[k];
   if (!dir) return;
   const p = player.group.position;
-  const bound = currentRoom === "island" ? 9.0 : 6.5;
+  const bound = (currentRoom === "island" || currentRoom === "teenIsland") ? 9.0 : 6.5;
   mover.target = { x: THREE.MathUtils.clamp(p.x + dir[0]*step, -bound, bound),
                    z: THREE.MathUtils.clamp(p.z + dir[1]*step, -bound, bound) };
 });
