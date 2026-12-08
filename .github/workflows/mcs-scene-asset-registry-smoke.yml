@@ -1,0 +1,25 @@
+name: MCS Scene Asset Registry Smoke
+on:
+  push:
+    branches:
+      - feature/scene-asset-registry-2026-12-08
+    paths:
+      - "avatar-3d/MCSSceneAssetRegistry.js"
+      - "docs/scene-asset-manifest.schema.json"
+      - "tests/scene-asset-registry-smoke.cjs"
+      - ".github/workflows/mcs-scene-asset-registry-smoke.yml"
+  pull_request:
+    paths:
+      - "avatar-3d/MCSSceneAssetRegistry.js"
+      - "docs/scene-asset-manifest.schema.json"
+      - "tests/scene-asset-registry-smoke.cjs"
+      - ".github/workflows/mcs-scene-asset-registry-smoke.yml"
+jobs:
+  scene-asset-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tests/scene-asset-registry-smoke.cjs
