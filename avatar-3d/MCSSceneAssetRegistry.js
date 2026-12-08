@@ -45,6 +45,7 @@
     });
 
     if (asset.version != null && (typeof asset.version !== "string" || !/^\d+\.\d+\.\d+$/.test(asset.version))) errors.push("version must use semantic x.y.z format");
+    if (asset.ageBand != null && ["all", "teen", "adult"].indexOf(asset.ageBand) < 0) errors.push("ageBand must be all, teen, or adult");
     if (asset.unit != null && ["m", "cm", "mm"].indexOf(asset.unit) < 0) errors.push("unit must be m, cm, or mm");
     if (asset.scale != null && (typeof asset.scale !== "number" || !Number.isFinite(asset.scale) || asset.scale <= 0)) errors.push("scale must be a positive finite number");
     if (asset.pivot != null && !isFiniteVector(asset.pivot, 3)) errors.push("pivot must contain three finite coordinates");
@@ -116,6 +117,10 @@
       byCategory: function(category){
         if (CATEGORIES.indexOf(category) < 0) return [];
         return copyList(records.filter(function(asset){ return asset.category === category; }));
+      },
+      forAgeBand: function(ageBand){
+        if (["all", "teen", "adult"].indexOf(ageBand) < 0) return [];
+        return copyList(records.filter(function(asset){ return !asset.ageBand || asset.ageBand === "all" || asset.ageBand === ageBand; }));
       },
       search: function(query){
         var term = String(query || "").trim().toLowerCase();
