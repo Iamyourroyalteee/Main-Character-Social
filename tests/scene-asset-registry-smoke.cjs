@@ -17,6 +17,7 @@ assert.deepEqual(categories, [
 const assets = categories.map((category, index) => ({
   id: "scene-" + category,
   category,
+  ageBand: ["all", "teen", "adult"][index % 3],
   url: "assets/scene/" + category + ".glb",
   format: "glb",
   provenance,
@@ -32,12 +33,19 @@ const assets = categories.map((category, index) => ({
   lods: [{ url: "assets/scene/" + category + "-low.glb", format: "glb", maxTriangles: 1200, maxVertices: 900 }]
 }));
 
+const schema = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../docs/scene-asset-manifest.schema.json"), "utf8"));
+assert.deepEqual(schema.$defs.asset.properties.category.enum, categories);
+assert.deepEqual(schema.$defs.asset.properties.ageBand.enum, ["all", "teen", "adult"]);
+assert.deepEqual(schema.$defs.asset.required, ["id", "category", "url", "format", "provenance"]);
 const manifest = { schemaVersion: "1.0.0", assets };
 assert.deepEqual(Registry.validateManifest(manifest), []);
 const registry = Registry.create(manifest);
 assert.equal(registry.count(), categories.length);
 assert.equal(registry.get("scene-pet").category, "pet");
 assert.equal(registry.byCategory("furniture").length, 1);
+assert.ok(registry.forAgeBand("teen").every(asset => !asset.ageBand || asset.ageBand === "all" || asset.ageBand === "teen"));
+assert.ok(registry.forAgeBand("adult").every(asset => !asset.ageBand || asset.ageBand === "all" || asset.ageBand === "adult"));
+assert.equal(registry.forAgeBand("unknown").length, 0);
 assert.equal(registry.search("fixture").length, categories.length);
 assert.equal(registry.search("runway").length, 0);
 assert.equal(registry.get("missing"), null);
@@ -49,6 +57,7 @@ assert.equal(registry.get("scene-pet").provenance.owner, "Main Character Social"
 
 assert.ok(Registry.validateManifest({ schemaVersion: "1.0.0", assets: [assets[0], assets[0]] }).some(x => x.includes("duplicate asset id")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], category: "avatar-slot-only" }).some(x => x.includes("category")));
+assert.ok(Registry.validateDescriptor({ ...assets[0], ageBand: "unverified" }).some(x => x.includes("ageBand")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], url: "javascript:alert(1)" }).some(x => x.includes("url")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], url: "../private/model.glb" }).some(x => x.includes("url")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], format: "fbx" }).some(x => x.includes("format")));
