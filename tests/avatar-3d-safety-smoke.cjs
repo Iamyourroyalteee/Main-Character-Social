@@ -81,6 +81,9 @@ for (const file of [
   const appCopy = fs.readFileSync(path.join(embeddedAvatarRoot, file), "utf8");
   assert.equal(appCopy, prototypeCopy, "standalone and embedded avatar runtime must stay synchronized: " + file);
 }
+const movementBlock = html.split("function updateMovement(dt){")[1]?.split("/* ==================== 11. CAMERA")[0] || "";
+assert.ok(movementBlock.includes('currentRoom === "island" || currentRoom === "teenIsland"') && movementBlock.includes("islandHeight(p.x, p.z)"), "adult and teen island movement must follow terrain height and reject deep water");
+assert.ok(html.includes('const bound = (currentRoom === "island" || currentRoom === "teenIsland") ? 9.0 : 6.5;'), "adult and teen island movement must use the island traversal bounds");
 
 assert.match(glam, /Array\.isArray\(o\.material\).*?map\(function\(mat\)\{ return retintOne\(mat, o\); \}\)/s, "PBR factory must retint each material in imported material arrays");
 assert.match(html, /glam\.setPBR\(true, scene, gradientMap\);\s*glam\.retintEquipped\(\[player\.root, friend\.root\]\)/, "PBR must convert remaining legacy avatar toon materials before the first frame");
