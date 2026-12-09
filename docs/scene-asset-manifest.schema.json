@@ -26,7 +26,8 @@
         "category",
         "url",
         "format",
-        "provenance"
+        "provenance",
+        "ageBand"
       ],
       "additionalProperties": false,
       "properties": {
@@ -242,8 +243,7 @@
             "all",
             "teen",
             "adult"
-          ],
-          "default": "all"
+          ]
         }
       }
     }
