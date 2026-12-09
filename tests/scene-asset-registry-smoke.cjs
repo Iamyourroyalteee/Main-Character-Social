@@ -36,7 +36,7 @@ const assets = categories.map((category, index) => ({
 const schema = JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "../docs/scene-asset-manifest.schema.json"), "utf8"));
 assert.deepEqual(schema.$defs.asset.properties.category.enum, categories);
 assert.deepEqual(schema.$defs.asset.properties.ageBand.enum, ["all", "teen", "adult"]);
-assert.deepEqual(schema.$defs.asset.required, ["id", "category", "url", "format", "provenance"]);
+assert.deepEqual(schema.$defs.asset.required, ["id", "category", "url", "format", "provenance", "ageBand"]);
 const manifest = { schemaVersion: "1.0.0", assets };
 assert.deepEqual(Registry.validateManifest(manifest), []);
 const registry = Registry.create(manifest);
@@ -59,9 +59,7 @@ assert.ok(Registry.validateManifest({ schemaVersion: "1.0.0", assets: [assets[0]
 assert.ok(Registry.validateDescriptor({ ...assets[0], category: "avatar-slot-only" }).some(x => x.includes("category")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], ageBand: "unverified" }).some(x => x.includes("ageBand")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], ageBand: undefined }).some(x => x.includes("ageBand")), "unclassified assets must fail closed");
-const unclassified = Registry.create({ schemaVersion: "1.0.0", assets: [{ ...assets[0], ageBand: "all" }, { ...assets[1], id: "scene-unclassified", ageBand: undefined }] });
-assert.equal(unclassified.forAgeBand("teen").some(asset => asset.id === "scene-unclassified"), false, "unclassified assets must never enter teen catalog");
-assert.equal(unclassified.forAgeBand("adult").some(asset => asset.id === "scene-unclassified"), false, "unclassified assets must never enter adult catalog");
+assert.throws(() => Registry.create({ schemaVersion: "1.0.0", assets: [{ ...assets[0], ageBand: undefined }] }), /ageBand is required/, "unclassified assets must be rejected before audience filtering");
 assert.ok(Registry.validateDescriptor({ ...assets[0], url: "javascript:alert(1)" }).some(x => x.includes("url")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], url: "../private/model.glb" }).some(x => x.includes("url")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], format: "fbx" }).some(x => x.includes("format")));
