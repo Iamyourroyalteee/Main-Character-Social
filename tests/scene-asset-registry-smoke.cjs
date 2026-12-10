@@ -68,6 +68,7 @@ assert.ok(Registry.validateDescriptor({ ...assets[0], pivot: [0, NaN, 0] }).some
 assert.ok(Registry.validateDescriptor({ ...assets[0], scale: 0 }).some(x => x.includes("scale")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], bounds: { min: [2, 0, 0], max: [1, 1, 1] } }).some(x => x.includes("bounds")));
 assert.ok(Registry.validateDescriptor({ ...assets[0], textures: { diffuse: "assets/diffuse.png" } }).some(x => x.includes("texture")));
+assert.ok(Registry.validateDescriptor({ ...assets[0], materialRoles: ["wood", "wood"] }).some(x => x.includes("materialRoles must be unique")));
 assert.throws(() => Registry.create({ schemaVersion: "2.0.0", assets }), /unsupported schemaVersion/);
 assert.deepEqual(Registry.validateManifest({ schemaVersion: "1.0.0", assets: [] }), [], "empty catalog is valid until verified assets are approved");
 
