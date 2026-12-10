@@ -64,6 +64,7 @@
     }
     if (asset.materialRoles != null){
       if (!Array.isArray(asset.materialRoles) || asset.materialRoles.some(function(role){ return MATERIAL_ROLES.indexOf(role) < 0; })) errors.push("materialRoles contains an unsupported role");
+      else if (new Set(asset.materialRoles).size !== asset.materialRoles.length) errors.push("materialRoles must be unique");
     }
     if (asset.textures != null){
       if (!asset.textures || typeof asset.textures !== "object" || Array.isArray(asset.textures)) errors.push("textures must be an object");
